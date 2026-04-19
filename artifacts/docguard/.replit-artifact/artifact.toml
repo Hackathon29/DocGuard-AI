@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DocGuard AI"
+version = "1.0.0"
+id = "artifacts/docguard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19129
+
+[services.development]
+run = "pnpm --filter @workspace/docguard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/docguard", "run", "build" ]
+publicDir = "artifacts/docguard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19129"
+BASE_PATH = "/"

@@ -1,0 +1,884 @@
+═══════════════════════════════════════════════════════════════
+             REPLIT AGENT BUILD BRIEF
+         DocGuard AI — Intelligent Document Forgery Detection
+═══════════════════════════════════════════════════════════════
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. APP OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+App Name: DocGuard AI
+Tagline: "Expose Forgeries. Protect Futures."
+
+Core Problem:
+Forgery and fake document submission are rampant in college
+admissions, scholarship applications, and government verification
+processes. Manual verification is slow, inconsistent, and lacks
+transparency. DocGuard AI automatically detects forged or
+manipulated documents and provides explainable, human-readable
+verdicts so verification officers know EXACTLY what is wrong
+and why.
+
+Target Users:
+- Primary: Verification officers at colleges, government offices,
+  scholarship boards
+- Secondary: Applicants who want to self-verify before submission
+- Tertiary: Hackathon judges evaluating AI + document intelligence
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. FULL FEATURE LIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CORE FEATURES (Must Have):
+1. Document Upload — drag-and-drop or file picker for PDF/PNG/JPG/JPEG
+2. AI-Powered Forgery Detection — call Anthropic Claude API with
+   the document image and a detailed forensic analysis prompt
+3. Explainability Panel — show exactly WHICH part of the document
+   was flagged and WHY, in plain English bullet points
+4. Forgery Risk Score — a 0–100 numeric score with color-coded
+   verdict: AUTHENTIC (green), SUSPICIOUS (yellow), FORGED (red)
+5. Annotated Document Viewer — highlight suspicious regions on
+   the document image with colored bounding overlays
+6. Multi-Language Support — UI language toggle for English, Hindi,
+   Tamil, Telugu, Bengali (use i18n JSON files for translations)
+7. Detailed Forensic Report — downloadable PDF report of findings
+8. Document Type Detection — auto-detect: Marksheet, Certificate,
+   Aadhaar, PAN Card, Passport, Degree Certificate, Income Proof
+9. Verification History — session-based log of all documents
+   checked with timestamps and verdicts
+10. Flag Categories — tag each finding with category labels:
+    Font Inconsistency, Metadata Mismatch, Seal Tampering,
+    Signature Anomaly, Content Alteration, Print Quality Issue
+
+IMPRESSIVE / JUDGE-FACING FEATURES:
+11. Side-by-Side Comparison Mode — upload two versions of a
+    document and diff them visually
+12. Batch Upload Mode — upload up to 5 documents at once, get
+    summary table of all verdicts
+13. Confidence Heatmap — visual gradient overlay on document
+    showing AI confidence per region
+14. Explainability Timeline — step-by-step walkthrough of how
+    the AI reached its verdict (like a decision tree UI)
+15. Export to CSV — export verification history as CSV
+16. Demo Mode — pre-loaded sample forged and authentic documents
+    to showcase the system without uploading anything
+17. Officer Notes — verification officers can add manual notes
+    to any document analysis
+18. Shareable Report Link — generate a unique URL for a report
+    (stored in localStorage/sessionStorage)
+
+NICE TO HAVE:
+19. Dark mode toggle
+20. Animated scanning effect while AI processes document
+21. Accessibility: ARIA labels, keyboard navigation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. TECH STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Frontend:
+- React 18 (Vite scaffold)
+- TailwindCSS 3 for styling
+- Framer Motion for animations
+- React Router v6 for navigation
+- React Dropzone for file upload
+- React i18next for multi-language
+- Lucide React for icons
+- jsPDF + html2canvas for PDF report export
+- Recharts for score visualization charts
+
+Backend:
+- Node.js + Express.js (REST API server)
+- Multer for file upload handling
+- Sharp for image preprocessing
+- PDF-parse for extracting text from PDFs
+- Anthropic SDK (@anthropic-ai/sdk) for Claude API calls
+
+Storage:
+- In-memory / JSON file store (no database needed for prototype)
+- localStorage on frontend for history persistence
+
+AI:
+- Anthropic Claude claude-sonnet-4-20250514 (vision + text)
+- Send document as base64 image to Claude with a detailed
+  forensic analysis system prompt
+
+Environment:
+- Single Replit project: Express backend on port 3001,
+  Vite React frontend on port 5173, proxied together
+- Store ANTHROPIC_API_KEY in Replit Secrets
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. PAGES & USER FLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PAGE 1 — Landing / Home (route: /)
+- Hero section with app name, tagline, animated shield icon
+- "Start Verification" CTA button → navigates to /upload
+- "View Demo" button → navigates to /demo
+- Stats bar: "10,000+ Documents Verified | 98.2% Accuracy |
+  8 Document Types Supported"
+- Language selector in header (EN, HI, TA, TE, BN)
+- Dark mode toggle in header
+- Footer with hackathon branding
+
+PAGE 2 — Upload & Analyze (route: /upload)
+- Large drag-and-drop zone with animated dashed border
+- Accepted formats: PDF, PNG, JPG, JPEG (max 10MB)
+- Document type selector dropdown (auto-detect or manual pick)
+- "Single Document" / "Batch Upload (up to 5)" toggle tabs
+- On file drop: show thumbnail preview with file name and size
+- "Analyze Document" primary button
+- While analyzing: full-screen animated scanning overlay with
+  pulsing scan lines and progress steps:
+  Step 1: "Extracting document content..."
+  Step 2: "Running forensic analysis..."
+  Step 3: "Generating explainability report..."
+  Step 4: "Finalizing verdict..."
+- On complete: auto-navigate to /result/:id
+
+PAGE 3 — Result & Explainability (route: /result/:id)
+- Left panel (60% width): Document image viewer with colored
+  overlay regions marking flagged areas. Each flagged region
+  has a numbered badge. Clicking a badge scrolls to that
+  finding in the right panel.
+- Right panel (40% width):
+  - Large Risk Score gauge (0–100) with animated fill,
+    color: green/yellow/red based on score
+  - Verdict badge: AUTHENTIC / SUSPICIOUS / FORGED
+  - Document type detected
+  - Explainability section: numbered list of findings,
+    each with:
+    - Flag category label (e.g., "Font Inconsistency")
+    - Plain-English explanation of what was found
+    - Severity: Low / Medium / High chip
+  - Explainability Timeline accordion: expandable step-by-step
+    walkthrough of how the AI analyzed the document
+  - Officer Notes textarea (auto-saved to localStorage)
+  - Action buttons:
+    - "Download PDF Report" (generates jsPDF report)
+    - "Export JSON" (raw analysis data)
+    - "Compare with Another Document" → /compare
+    - "Verify Another Document" → /upload
+    - "Back to History" → /history
+
+PAGE 4 — Compare Mode (route: /compare)
+- Two side-by-side upload zones labeled "Document A" and
+  "Document B"
+- After both uploaded and analyzed: show both results
+  side by side with a diff summary highlighting differences
+  in their forensic findings
+- Verdict comparison table at the bottom
+
+PAGE 5 — Verification History (route: /history)
+- Table/card list of all documents verified in this session
+  (stored in localStorage)
+- Columns: Thumbnail, Document Name, Type, Verdict, Risk Score,
+  Date/Time, Actions (View, Delete)
+- Filter bar: filter by verdict (All / Authentic / Suspicious /
+  Forged), by document type
+- "Export CSV" button to download history
+- Empty state with illustration if no history
+
+PAGE 6 — Demo Mode (route: /demo)
+- Grid of 6 pre-loaded sample documents:
+  3 authentic samples (Marksheet, Aadhaar, Degree Certificate)
+  3 forged samples (same types, manipulated)
+- Each card shows document thumbnail, type label, and
+  "Analyze This" button
+- Clicking "Analyze This" runs the analysis and navigates
+  to /result/:id
+- Banner: "Demo Mode — Sample Documents Provided for Showcase"
+
+PAGE 7 — Report View (route: /report/:id)
+- Clean, print-optimized full-page report layout
+- DocGuard AI header with logo and timestamp
+- Document details, verdict, score, all findings listed
+- Suitable for printing or PDF export
+- "Print" button
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. UI & DESIGN INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Color Palette:
+- Background (light): #F8FAFC
+- Background (dark): #0F172A
+- Primary Accent: #6366F1 (indigo-500) — buttons, highlights
+- Secondary Accent: #06B6D4 (cyan-500) — scanning effects
+- Authentic Green: #22C55E
+- Suspicious Yellow: #EAB308
+- Forged Red: #EF4444
+- Card background (light): #FFFFFF
+- Card background (dark): #1E293B
+- Text primary: #1E293B (light) / #F1F5F9 (dark)
+- Text muted: #64748B
+
+Typography:
+- Font Family: Inter (import from Google Fonts)
+- Headings: font-bold, tracking-tight
+- Body: font-normal, leading-relaxed
+- Monospace (for JSON/data): JetBrains Mono
+
+Layout Style:
+- Clean, modern SaaS dashboard aesthetic
+- Rounded corners: rounded-2xl for cards, rounded-xl for buttons
+- Subtle shadows: shadow-md on cards
+- Glass morphism effect on hero section:
+  backdrop-blur-md bg-white/10 border border-white/20
+- Generous whitespace, 8px grid system
+
+Specific UI Components:
+- Animated shield icon on landing (Framer Motion pulse + glow)
+- Scanning animation: horizontal scan line that sweeps top to
+  bottom over the document thumbnail with cyan glow
+- Risk score gauge: SVG arc/semicircle that animates fill from
+  0 to final score on mount (use Framer Motion)
+- Flagged region overlays: semi-transparent colored rectangles
+  with numbered badges (red for high, yellow for medium,
+  blue for low severity), generated from AI-returned coordinates
+- Verdict badge: large pill badge with icon (CheckCircle for
+  Authentic, AlertTriangle for Suspicious, XCircle for Forged)
+- Step progress indicator during analysis (4-step stepper UI)
+- Smooth page transitions using Framer Motion AnimatePresence
+
+Responsive Design:
+- Desktop first, but mobile-friendly
+- Stack panels vertically on screens < 768px
+- Bottom navigation bar on mobile
+
+Dark Mode:
+- Implement using TailwindCSS dark: classes
+- Toggle persisted in localStorage
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. DATA & APIs
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DATA MODELS:
+
+AnalysisResult {
+  id: string (uuid),
+  timestamp: string (ISO),
+  documentName: string,
+  documentType: string,
+  fileSize: number,
+  mimeType: string,
+  riskScore: number (0–100),
+  verdict: "AUTHENTIC" | "SUSPICIOUS" | "FORGED",
+  findings: Finding[],
+  analysisSteps: AnalysisStep[],
+  rawAIResponse: string,
+  officerNotes: string,
+  imageBase64: string (thumbnail, stored in localStorage)
+}
+
+Finding {
+  id: number,
+  category: string,
+  description: string,
+  severity: "LOW" | "MEDIUM" | "HIGH",
+  region: { x: number, y: number, width: number, height: number }
+  (as percentage of image dimensions, for overlay rendering)
+}
+
+AnalysisStep {
+  step: number,
+  title: string,
+  detail: string,
+  confidence: number
+}
+
+HistoryEntry {
+  id: string,
+  timestamp: string,
+  documentName: string,
+  documentType: string,
+  verdict: string,
+  riskScore: number,
+  thumbnailBase64: string
+}
+
+API ENDPOINTS (Express backend):
+
+POST /api/analyze
+  - Accepts: multipart/form-data with field "document" (file)
+    and optional field "documentType" (string)
+  - Processing:
+    1. Receive file via Multer
+    2. If PDF: convert first page to image using Sharp + pdf-parse
+       to extract text content
+    3. Convert image to base64
+    4. Send to Claude API with forensic analysis prompt (see below)
+    5. Parse Claude response into AnalysisResult schema
+    6. Return JSON: { success: true, result: AnalysisResult }
+  - Error response: { success: false, error: string }
+
+POST /api/analyze-batch
+  - Accepts: multipart/form-data with up to 5 files
+  - Calls /api/analyze logic for each file sequentially
+  - Returns: { success: true, results: AnalysisResult[] }
+
+GET /api/demo-documents
+  - Returns metadata for 6 demo documents (served from
+    /public/demo/ folder with pre-analyzed mock results)
+
+GET /api/health
+  - Returns: { status: "ok", timestamp: string }
+
+CLAUDE API INTEGRATION:
+
+Use Anthropic SDK. The system prompt for forensic analysis:
+
+SYSTEM PROMPT:
+"""
+You are DocGuard AI, an expert forensic document analyst
+specializing in detecting forged, manipulated, or fake documents.
+You have deep expertise in typography, document metadata, official
+seals, signatures, paper quality indicators, font consistency,
+alignment patterns, and visual artifacts left by digital
+manipulation tools like Photoshop or GIMP.
+
+When analyzing a document image, you must:
+1. Detect the document type (Marksheet, Certificate, Aadhaar,
+   PAN Card, Passport, Degree Certificate, Income Proof, Other)
+2. Identify ALL signs of forgery or manipulation, no matter
+   how subtle
+3. Assign a forgery risk score from 0 (completely authentic)
+   to 100 (definitely forged)
+4. Provide a verdict: AUTHENTIC (0-30), SUSPICIOUS (31-60),
+   FORGED (61-100)
+5. List every finding with a category, plain-English explanation,
+   severity, and approximate region coordinates as percentages
+   of the image (x, y, width, height from top-left)
+6. Describe your analysis process step by step
+
+You MUST respond ONLY with a valid JSON object matching this
+exact schema, with no markdown, no code fences, no extra text:
+{
+  "documentType": string,
+  "riskScore": number,
+  "verdict": "AUTHENTIC" | "SUSPICIOUS" | "FORGED",
+  "findings": [
+    {
+      "id": number,
+      "category": string,
+      "description": string,
+      "severity": "LOW" | "MEDIUM" | "HIGH",
+      "region": { "x": number, "y": number,
+                  "width": number, "height": number }
+    }
+  ],
+  "analysisSteps": [
+    {
+      "step": number,
+      "title": string,
+      "detail": string,
+      "confidence": number
+    }
+  ],
+  "summary": string
+}
+
+Finding categories must be one of:
+Font Inconsistency, Metadata Mismatch, Seal Tampering,
+Signature Anomaly, Content Alteration, Print Quality Issue,
+Alignment Error, Color Inconsistency, Background Manipulation,
+Compression Artifact, Watermark Anomaly, Date/Number Tampering
+
+Be thorough, precise, and always explain findings in plain
+English that a non-technical verification officer can understand.
+"""
+
+USER MESSAGE TO CLAUDE:
+"Analyze this document image for forgery and manipulation.
+Document type hint: [documentType or 'auto-detect'].
+Provide your complete forensic analysis in the required JSON format."
+
+Include the document as a base64 image in the message content.
+
+MOCK / DEMO DATA:
+Create 6 sample analysis results hardcoded in
+/server/data/demoDocuments.js:
+- 3 authentic documents with riskScore 5–25, verdict AUTHENTIC,
+  1–2 minor findings max, severity LOW
+- 3 forged documents with riskScore 72–95, verdict FORGED,
+  4–7 findings, mix of HIGH and MEDIUM severity
+- Use realistic-sounding findings for Indian documents
+  (e.g., "The university seal appears to have been digitally
+  overlaid — the edges show aliasing inconsistent with
+  official embossing", "The font in the grade column switches
+  from Times New Roman to a similar but distinct typeface
+  at row 4, suggesting content was replaced")
+
+i18n TRANSLATION FILES:
+Create /src/i18n/locales/ with en.json, hi.json, ta.json,
+te.json, bn.json. Each must contain translations for all
+UI strings: navigation labels, button text, verdict labels,
+category names, placeholder text, error messages.
+For non-English files, provide realistic translations
+(use transliterated/translated versions of the strings).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. STEP-BY-STEP BUILD INSTRUCTIONS FOR REPLIT AGENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Follow these steps IN ORDER. Do not skip any step.
+
+STEP 1 — PROJECT STRUCTURE SETUP
+Create the following folder structure:
+/
+├── server/
+│   ├── index.js
+│   ├── routes/
+│   │   └── analyze.js
+│   ├── data/
+│   │   └── demoDocuments.js
+│   └── utils/
+│       ├── claudeClient.js
+│       └── imageProcessor.js
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
+│   │   ├── RiskGauge.jsx
+│   │   ├── VerdictBadge.jsx
+│   │   ├── FindingCard.jsx
+│   │   ├── DocumentViewer.jsx
+│   │   ├── ScanningOverlay.jsx
+│   │   ├── ProgressStepper.jsx
+│   │   ├── LanguageSelector.jsx
+│   │   └── DarkModeToggle.jsx
+│   ├── pages/
+│   │   ├── Landing.jsx
+│   │   ├── Upload.jsx
+│   │   ├── Result.jsx
+│   │   ├── Compare.jsx
+│   │   ├── History.jsx
+│   │   ├── Demo.jsx
+│   │   └── Report.jsx
+│   ├── hooks/
+│   │   └── useAnalysis.js
+│   ├── store/
+│   │   └── historyStore.js
+│   └── i18n/
+│       ├── index.js
+│       └── locales/
+│           ├── en.json
+│           ├── hi.json
+│           ├── ta.json
+│           ├── te.json
+│           └── bn.json
+├── public/
+│   └── demo/
+│       └── (placeholder text files for demo docs)
+├── package.json (root — runs both server and client)
+├── vite.config.js
+└── tailwind.config.js
+
+STEP 2 — INITIALIZE PACKAGE.JSON
+Create root package.json with:
+{
+  "name": "docguard-ai",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"node server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "framer-motion": "^11.0.0",
+    "html2canvas": "^1.4.1",
+    "i18next": "^23.10.0",
+    "jspdf": "^2.5.1",
+    "lucide-react": "^0.378.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-i18next": "^14.1.0",
+    "react-router-dom": "^6.22.3",
+    "recharts": "^2.12.7",
+    "sharp": "^0.33.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3"
+  }
+}
+
+STEP 3 — CONFIGURE VITE
+Create vite.config.js:
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001',
+        changeOrigin: true
+      }
+    }
+  }
+})
+
+STEP 4 — CONFIGURE TAILWIND
+Create tailwind.config.js with darkMode: 'class', content
+pointing to ['./src/**/*.{js,jsx}'], and extend the theme
+with the custom colors defined in Section 5 above.
+Create postcss.config.js with tailwindcss and autoprefixer.
+Create src/index.css importing Tailwind directives and
+importing Inter and JetBrains Mono from Google Fonts
+via @import url().
+
+STEP 5 — BUILD THE EXPRESS SERVER
+In server/index.js:
+- Import express, cors, multer, path
+- Set up CORS to allow localhost:5173
+- Mount routes: app.use('/api', analyzeRouter)
+- Listen on port 3001
+- Log "DocGuard AI Server running on port 3001"
+
+In server/routes/analyze.js:
+- Set up Multer with memoryStorage(), 10MB limit,
+  filter for image/jpeg, image/png, image/jpg, application/pdf
+- POST /analyze route:
+  1. Validate file present, else return 400
+  2. Call imageProcessor.prepareImage(file) → base64 string
+  3. Call claudeClient.analyzeDocument(base64, documentType)
+     → parsed JSON result
+  4. Attach uuid, timestamp, documentName to result
+  5. Return { success: true, result }
+- POST /analyze-batch: loop up to 5 files, call same logic,
+  return array
+- GET /demo-documents: import and return demoDocuments array
+- GET /health: return { status: 'ok' }
+- Wrap all async routes in try/catch, return 500 on error
+
+In server/utils/imageProcessor.js:
+- Export async function prepareImage(file):
+  If mimeType is PDF: use pdf-parse to extract text,
+  then use Sharp to create a white 800x1100 canvas and
+  write the extracted text onto it as a simple representation,
+  return as base64 JPEG
+  If image: use Sharp to resize to max 1600px longest side,
+  convert to JPEG quality 85, return as base64 string
+
+In server/utils/claudeClient.js:
+- Import Anthropic from '@anthropic-ai/sdk'
+- Initialize: const client = new Anthropic({
+    apiKey: process.env.ANTHROPIC_API_KEY
+  })
+- Export async function analyzeDocument(imageBase64, documentType):
+  Call client.messages.create() with:
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 4000
+    system: [the full system prompt from Section 6]
+    messages: [{
+      role: "user",
+      content: [
+        {
+          type: "image",
+          source: {
+            type: "base64",
+            media_type: "image/jpeg",
+            data: imageBase64
+          }
+        },
+        {
+          type: "text",
+          text: `Analyze this document image for forgery and manipulation. Document type hint: ${documentType || 'auto-detect'}. Provide your complete forensic analysis in the required JSON format.`
+        }
+      ]
+    }]
+  Extract text from response.content[0].text
+  Parse as JSON (strip any accidental markdown fences first)
+  Return parsed object
+  On JSON parse error: return a fallback result with
+  riskScore: 50, verdict: "SUSPICIOUS",
+  findings: [{ id: 1, category: "Analysis Error",
+  description: "Unable to parse AI response. Manual review required.",
+  severity: "MEDIUM", region: {x:0,y:0,width:100,height:100} }]
+
+In server/data/demoDocuments.js:
+- Export an array of 6 objects, each with:
+  id, name, documentType, description, previewUrl (placeholder),
+  and a pre-computed mockResult (full AnalysisResult object)
+  matching the mock data described in Section 6.
+  Make the findings detailed and realistic for Indian documents.
+
+STEP 6 — BUILD i18n SYSTEM
+In src/i18n/index.js:
+- Initialize i18next with react-i18next
+- Import all 5 locale JSON files
+- Default language: 'en'
+- Persist selected language in localStorage key 'docguard_lang'
+
+Create all 5 locale JSON files with keys for:
+appName, tagline, startVerification, viewDemo, uploadTitle,
+uploadSubtitle, analyzeButton, verdict.AUTHENTIC, verdict.SUSPICIOUS,
+verdict.FORGED, riskScore, findings, severity.LOW, severity.MEDIUM,
+severity.HIGH, downloadReport, history, compareMode, demoMode,
+noHistory, officerNotes, exportCSV, and all navigation labels.
+Provide real translations for Hindi, Tamil, Telugu, Bengali.
+
+STEP 7 — BUILD SHARED COMPONENTS
+
+Header.jsx:
+- Logo: Shield icon (Lucide) + "DocGuard AI" in bold
+- Navigation links: Home, Upload, History, Demo, Compare
+- Right side: LanguageSelector + DarkModeToggle
+- Sticky top, blur background, border-bottom
+- Mobile: hamburger menu
+
+Footer.jsx:
+- "DocGuard AI — Built for Hackathon 2025"
+- Three columns: About, Features, Supported Documents
+- Dark background version
+
+DarkModeToggle.jsx:
+- Sun/Moon icon toggle
+- On click: toggle 'dark' class on document.documentElement
+- Persist in localStorage key 'docguard_theme'
+- Animate icon swap with Framer Motion
+
+LanguageSelector.jsx:
+- Dropdown with flag emoji + language name:
+  🇬🇧 English, 🇮🇳 हिंदी, 🇮🇳 தமிழ், 🇮🇳 తెలుగు, 🇮🇳 বাংলা
+- On select: call i18n.changeLanguage()
+
+RiskGauge.jsx:
+- Props: score (0–100)
+- Render an SVG semicircle arc gauge
+- Animate from 0 to score on mount using Framer Motion
+- Color interpolate: green (0) → yellow (50) → red (100)
+- Show score number in center, large bold font
+- Show label below: AUTHENTIC / SUSPICIOUS / FORGED
+
+VerdictBadge.jsx:
+- Props: verdict string
+- Render large pill with icon and text
+- AUTHENTIC: green background, CheckCircle2 icon
+- SUSPICIOUS: yellow background, AlertTriangle icon
+- FORGED: red background, XCircle icon
+- Animate entrance with scale + opacity using Framer Motion
+
+FindingCard.jsx:
+- Props: finding object, index number
+- Card with numbered badge, category chip, description,
+  severity pill (color-coded)
+- On hover: subtle lift shadow effect
+
+DocumentViewer.jsx:
+- Props: imageBase64, findings array
+- Render image in a relative container
+- For each finding: render an absolutely positioned
+  semi-transparent colored rectangle using finding.region
+  (x, y, width, height as % of container)
+- Each overlay has a numbered badge in top-left corner
+- Badge color: red (HIGH), yellow (MEDIUM), blue (LOW)
+- On badge click: emit event to scroll to finding in right panel
+- Pan/zoom on desktop using CSS transform + mouse wheel
+
+ScanningOverlay.jsx:
+- Full-screen overlay with dark semi-transparent background
+- DocGuard AI logo centered
+- Animated horizontal cyan scan line sweeping top to bottom
+  (Framer Motion loop animation)
+- 4-step progress stepper below showing current step
+- Rotating shield icon
+- Prevent scroll while visible
+
+ProgressStepper.jsx:
+- Props: steps array, currentStep number
+- Horizontal stepper with step numbers, labels, connecting lines
+- Completed steps: filled indigo circle with check
+- Current step: pulsing indigo ring
+- Pending steps: gray circle
+
+STEP 8 — BUILD PAGES
+
+Landing.jsx (/):
+- Full-height hero section with gradient background
+  (indigo-900 to cyan-800 in dark, indigo-50 to cyan-50 in light)
+- Centered: animated Shield icon (Framer Motion pulse glow),
+  h1 "DocGuard AI", h2 tagline, two CTA buttons
+- Below hero: stats bar with 3 metrics in cards
+- Feature highlights section: 3 columns with icons and
+  descriptions for key features
+- Supported document types row with chip labels
+- Smooth scroll-reveal animations (Framer Motion whileInView)
+
+Upload.jsx (/upload):
+- Two tabs: "Single Document" and "Batch Upload"
+- Single tab: React Dropzone zone (full-width, tall)
+  with dashed animated border, upload icon, instructions
+  On file drop: show thumbnail + file info + document type
+  selector dropdown + Analyze button
+- Batch tab: same but accepts up to 5 files, shows
+  a list of file thumbnails
+- State: file, documentType, isAnalyzing, error
+- On Analyze click:
+  1. Set isAnalyzing = true (show ScanningOverlay)
+  2. Create FormData, append file and documentType
+  3. POST to /api/analyze
+  4. On success: save result to historyStore,
+     navigate to /result/:id
+  5. On error: show error toast, set isAnalyzing = false
+
+Result.jsx (/result/:id):
+- Load result from historyStore by id (or from location.state)
+- Two-panel layout (described in Section 4)
+- Left: DocumentViewer with findings overlays
+- Right: RiskGauge, VerdictBadge, document type,
+  findings list (FindingCard for each), AnalysisSteps accordion
+- Officer Notes: <textarea> auto-saved onChange to localStorage
+- Download PDF Report:
+  Use jsPDF + html2canvas to capture the result panel
+  and generate a PDF with:
+  - DocGuard AI header
+  - Document info
+  - Verdict and score
+  - All findings listed
+  Save as "DocGuard_Report_[id].pdf"
+- Download JSON: trigger download of JSON.stringify(result)
+- All action buttons functional
+
+Compare.jsx (/compare):
+- Two upload dropzones side by side
+- State: fileA, fileB, resultA, resultB, isAnalyzingA, isAnalyzingB
+- "Analyze Both" button: analyze both sequentially
+- Show results side by side once both complete:
+  Left: RiskGauge + VerdictBadge for A
+  Right: RiskGauge + VerdictBadge for B
+- Comparison table: for each finding category, show count
+  of findings in A vs B
+- Summary: "Document A is [X]% more likely to be authentic"
+
+History.jsx (/history):
+- Load from historyStore (localStorage)
+- Filter bar: verdict filter + document type filter
+- Grid of HistoryCard components:
+  thumbnail, name, type, verdict badge, score, timestamp
+  "View Report" button → /result/:id
+  "Delete" button with confirmation
+- "Export CSV" button: generate CSV from history array,
+  trigger download
+- Empty state: illustration (use an SVG inline) + message
+  + "Start Verifying" button
+
+Demo.jsx (/demo):
+- Demo banner
+- Grid of 6 DemoDocumentCard components
+- Each card: placeholder document image (colored rectangle
+  with document type text), document type label,
+  authentic/forged indicator, "Analyze This" button
+- On "Analyze This": load the pre-computed mockResult,
+  save to historyStore, navigate to /result/:id
+- "This is demo data — no real AI call is made for demos"
+  disclaimer
+
+Report.jsx (/report/:id):
+- Print-optimized layout (print CSS media query)
+- Header with logo, timestamp, document reference number
+- All result data displayed in clean typography
+- Print button (window.print())
+
+STEP 9 — BUILD HOOKS AND STORE
+
+src/store/historyStore.js:
+- Export functions:
+  saveResult(result) — saves to localStorage array
+  getResult(id) — retrieves single result by id
+  getAllResults() — retrieves full history array
+  deleteResult(id) — removes from array
+  clearAll() — clears storage
+- Key: 'docguard_history'
+- Always parse/stringify JSON
+
+src/hooks/useAnalysis.js:
+- Custom hook encapsulating analysis logic
+- Returns: { analyze, isAnalyzing, error, result }
+- analyze(file, documentType) function:
+  Creates FormData, calls /api/analyze, handles loading state,
+  saves result to historyStore, returns result
+
+STEP 10 — BUILD App.jsx AND ROUTING
+- Import BrowserRouter, Routes, Route from react-router-dom
+- Wrap with I18nextProvider
+- Initialize dark mode from localStorage on app load
+- Routes:
+  / → Landing
+  /upload → Upload
+  /result/:id → Result
+  /compare → Compare
+  /history → History
+  /demo → Demo
+  /report/:id → Report
+  * → redirect to /
+- Wrap all routes in Header + Footer layout
+  (except /report/:id which is print-only, no header/footer)
+- AnimatePresence for page transitions
+
+STEP 11 — POLISH AND FINALIZE
+
+Add to all pages:
+- Framer Motion page entrance animation:
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.4 }}
+
+Add error boundary component wrapping the app.
+
+Add a toast notification system (simple custom implementation):
+- Success toasts: green, bottom-right, auto-dismiss 4s
+- Error toasts: red, bottom-right, auto-dismiss 6s
+- Use for: analysis complete, download success, copy success,
+  delete confirmation
+
+Add loading skeleton components for History page cards.
+
+Ensure all API error states are handled gracefully with
+user-friendly error messages in the current language.
+
+Add a floating "Back to Top" button on long pages.
+
+Add document title updates per page using useEffect + document.title.
+
+STEP 12 — ENVIRONMENT AND SECRETS
+Read ANTHROPIC_API_KEY from process.env.ANTHROPIC_API_KEY in
+server/utils/claudeClient.js. Never hardcode it.
+Add a startup check: if ANTHROPIC_API_KEY is not set,
+log a warning but do not crash — fall back to returning
+mock analysis data so the UI still works for demos.
+
+STEP 13 — FINAL CHECKS
+1. Run npm install
+2. Start the server: node server/index.js — verify it logs
+   "DocGuard AI Server running on port 3001"
+3. Start the frontend: vite — verify it loads on port 5173
+4. Test the /api/health endpoint
+5. Test the /api/demo-documents endpoint
+6. Upload a sample image through the UI and verify the full
+   analysis flow works end to end
+7. Verify dark mode toggle persists on refresh
+8. Verify language switching works
+9. Verify PDF download generates a valid PDF
+10. Verify history persists across page refreshes
+
+═══════════════════════════════════════════════════════════════
+END OF BRIEF — PASTE THIS ENTIRE DOCUMENT INTO REPLIT AGENT
+═══════════════════════════════════════════════════════════════
